@@ -1,0 +1,1856 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex" />
+  <meta name="googlebot" content="noindex, nofollow" />
+  <meta name="bingbot" content="noindex, nofollow" />
+  <meta http-equiv="X-DNS-Prefetch-Control" content="off" />
+  <meta name="referrer" content="no-referrer" />
+  <title>SMSinBulk.com — Send Personalised Texts</title>
+  <style>
+    :root {
+      --bg: #ffffff;
+      --bg-secondary: #f7f7f7;
+      --bg-tertiary: #ebebeb;
+      --text-primary: #222222;
+      --text-secondary: #717171;
+      --text-tertiary: #b0b0b0;
+      --border: #dddddd;
+      --border-light: #ebebeb;
+      --accent: #007aff;
+      --accent-hover: #0056cc;
+      --green: #34c759;
+      --green-hover: #2da44e;
+      --orange: #ff9500;
+      --red: #ff3b30;
+      --card-shadow: 0 1px 2px rgba(0,0,0,0.08), 0 4px 12px rgba(0,0,0,0.05);
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --radius-lg: 16px;
+      --radius-xl: 24px;
+      --header-height: 160px;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'SF Pro Text', system-ui, sans-serif;
+      margin: 0;
+      padding: 0;
+      color: var(--text-primary);
+      background: var(--bg);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Sticky Header */
+    .app-header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: var(--bg-secondary);
+      border-bottom: 1px solid var(--border-light);
+    }
+    .header-content {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 24px 24px 0;
+    }
+    .header-top {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      margin-bottom: 20px;
+    }
+    .app-title {
+      font-size: 26px;
+      font-weight: 700;
+      letter-spacing: -0.3px;
+      color: var(--text-primary);
+      margin: 0;
+    }
+    .app-subtitle {
+      font-size: 15px;
+      color: var(--text-secondary);
+      margin: 4px 0 0;
+      font-weight: 400;
+    }
+
+    /* Main Navigation Tabs */
+    .main-tabs {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 0;
+      padding-bottom: 0;
+    }
+    .main-tab {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      padding: 12px 28px 14px;
+      background: none;
+      border: none;
+      cursor: pointer;
+      color: var(--text-secondary);
+      font-size: 12px;
+      font-weight: 500;
+      border-bottom: 2px solid transparent;
+      transition: all 0.2s ease;
+      margin-bottom: -1px;
+      position: relative;
+    }
+    .main-tab:hover {
+      color: var(--text-primary);
+    }
+    .main-tab.active {
+      color: var(--text-primary);
+      border-bottom-color: var(--text-primary);
+    }
+    .main-tab .tab-step {
+      position: absolute;
+      top: 8px;
+      left: 12px;
+      width: 18px;
+      height: 18px;
+      background: var(--bg-tertiary);
+      border-radius: 50%;
+      font-size: 11px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-secondary);
+    }
+    .main-tab.active .tab-step {
+      background: var(--text-primary);
+      color: white;
+    }
+    .main-tab .tab-icon {
+      font-size: 24px;
+      line-height: 1;
+    }
+    .tab-arrow {
+      color: var(--text-tertiary);
+      font-size: 18px;
+      margin: 0 4px;
+      padding-bottom: 14px;
+    }
+    .main-tab .tab-label {
+      white-space: nowrap;
+    }
+
+    /* Main Content */
+    .main-content {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 32px 24px 60px;
+      min-height: calc(100vh - var(--header-height));
+    }
+
+    /* Tab Panels */
+    .tab-panel {
+      display: none;
+    }
+    .tab-panel.active {
+      display: block;
+    }
+
+    /* Cards */
+    .card {
+      background: var(--bg);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      box-shadow: var(--card-shadow);
+      margin-bottom: 24px;
+    }
+    .card-title {
+      font-size: 18px;
+      font-weight: 600;
+      margin: 0 0 16px;
+      color: var(--text-primary);
+    }
+    .card-subtitle {
+      font-size: 14px;
+      color: var(--text-secondary);
+      margin: -12px 0 16px;
+    }
+    .card-header-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 16px;
+      margin-bottom: 20px;
+    }
+    .card-header-row .card-title {
+      margin-bottom: 4px;
+    }
+    .card-header-row .card-subtitle {
+      margin: 0;
+    }
+    .card-header-actions {
+      display: flex;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+    .import-btn {
+      cursor: pointer;
+    }
+
+    /* Inline search bar */
+    .search-bar-inline {
+      position: relative;
+      display: flex;
+      align-items: center;
+      width: 200px;
+    }
+    .search-bar-inline input {
+      width: 100%;
+      padding: 10px 32px 10px 36px;
+      font-size: 14px;
+      border-radius: var(--radius-sm);
+    }
+    .search-bar-inline .search-icon {
+      position: absolute;
+      left: 12px;
+      font-size: 14px;
+      opacity: 0.5;
+      pointer-events: none;
+    }
+    .search-bar-inline .search-count {
+      position: absolute;
+      right: 32px;
+      font-size: 11px;
+      color: var(--text-tertiary);
+      white-space: nowrap;
+    }
+    .search-bar-inline .search-clear {
+      position: absolute;
+      right: 8px;
+      background: var(--bg-tertiary);
+      border: none;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      font-size: 14px;
+      color: var(--text-secondary);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.2s ease;
+    }
+    .search-bar-inline .search-clear:hover {
+      background: var(--border);
+      color: var(--text-primary);
+    }
+    tr.search-hidden {
+      display: none;
+    }
+
+    /* Inputs */
+    input[type="text"], textarea {
+      width: 100%;
+      font-size: 16px;
+      padding: 14px 16px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      background: var(--bg);
+      color: var(--text-primary);
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    input[type="text"]:focus, textarea:focus {
+      outline: none;
+      border-color: var(--text-primary);
+      box-shadow: 0 0 0 1px var(--text-primary);
+    }
+    input[type="text"]::placeholder, textarea::placeholder {
+      color: var(--text-tertiary);
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 14px 24px;
+      font-size: 16px;
+      font-weight: 500;
+      border: none;
+      border-radius: var(--radius-md);
+      cursor: pointer;
+      transition: all 0.2s ease;
+      text-decoration: none;
+    }
+    .btn-primary {
+      background: var(--text-primary);
+      color: white;
+    }
+    .btn-primary:hover {
+      background: #000;
+      transform: scale(1.02);
+    }
+    .btn-secondary {
+      background: var(--bg);
+      color: var(--text-primary);
+      border: 1px solid var(--border);
+    }
+    .btn-secondary:hover {
+      background: var(--bg-secondary);
+    }
+    .btn-small {
+      padding: 10px 16px;
+      font-size: 14px;
+    }
+    .btn-green {
+      background: var(--green);
+      color: white;
+    }
+    .btn-green:hover {
+      background: var(--green-hover);
+    }
+
+    /* Template Section */
+    .template-row {
+      display: flex;
+      gap: 32px;
+      align-items: stretch;
+    }
+    .template-input {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+    }
+    .hint {
+      color: var(--text-secondary);
+      font-size: 14px;
+      margin-top: 12px;
+      line-height: 1.6;
+    }
+    .hint code {
+      background: var(--bg-tertiary);
+      padding: 3px 8px;
+      border-radius: 6px;
+      font-size: 13px;
+      color: var(--text-primary);
+    }
+
+    /* Placeholder tags */
+    .placeholder-section {
+      margin-top: 14px;
+    }
+    .placeholder-label {
+      font-size: 13px;
+      color: var(--text-secondary);
+      display: block;
+      margin-bottom: 10px;
+    }
+    .placeholder-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .placeholder-tag {
+      background: var(--bg-secondary);
+      border: 1px solid var(--border-light);
+      padding: 8px 14px;
+      border-radius: var(--radius-sm);
+      font-size: 13px;
+      font-family: 'SF Mono', SFMono-Regular, ui-monospace, monospace;
+      color: var(--text-primary);
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .placeholder-tag:hover {
+      background: var(--bg-tertiary);
+      border-color: var(--border);
+    }
+    .placeholder-tag:active {
+      transform: scale(0.95);
+    }
+    .placeholder-tag.inserted {
+      background: var(--green);
+      color: white;
+      border-color: var(--green);
+    }
+    .template-actions {
+      display: flex;
+      gap: 8px;
+      margin-top: 16px;
+    }
+
+    /* Preview */
+    .preview-container {
+      width: 260px;
+      flex-shrink: 0;
+      display: flex;
+      flex-direction: column;
+    }
+    .preview-label {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin-bottom: 12px;
+    }
+    .phone-frame {
+      background: linear-gradient(180deg, #1c1c1e 0%, #2c2c2e 100%);
+      border-radius: var(--radius-xl);
+      padding: 24px 16px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+    .message-bubble {
+      background: var(--green);
+      color: white;
+      padding: 12px 16px;
+      border-radius: 20px 20px 6px 20px;
+      font-size: 13px;
+      line-height: 1.45;
+      word-wrap: break-word;
+      box-shadow: 0 1px 2px rgba(0,0,0,0.2);
+    }
+    .message-bubble:empty::before {
+      content: 'Start typing...';
+      opacity: 0.6;
+    }
+
+    /* SMS Counter */
+    .sms-counter {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: auto;
+      padding-top: 16px;
+      font-size: 12px;
+    }
+    .char-count {
+      color: rgba(255,255,255,0.5);
+    }
+    .char-count.warning {
+      color: #ff9500;
+    }
+    .char-count.unicode {
+      color: #af52de;
+    }
+    .sms-count {
+      color: rgba(255,255,255,0.7);
+      font-weight: 600;
+    }
+    .sms-count.multiple {
+      color: #ff9500;
+    }
+
+    /* Sub-tabs for Recipients */
+    .sub-tabs {
+      display: flex;
+      gap: 4px;
+      background: var(--bg-secondary);
+      padding: 4px;
+      border-radius: var(--radius-md);
+      margin-bottom: 20px;
+      width: fit-content;
+    }
+    .sub-tab {
+      padding: 10px 20px;
+      font-size: 14px;
+      font-weight: 500;
+      border: none;
+      border-radius: var(--radius-sm);
+      background: transparent;
+      color: var(--text-secondary);
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .sub-tab.active {
+      background: var(--bg);
+      color: var(--text-primary);
+      box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+    }
+    .sub-tab:hover:not(.active) {
+      color: var(--text-primary);
+    }
+    .sub-content {
+      display: none;
+    }
+    .sub-content.active {
+      display: block;
+    }
+
+    /* Tables */
+    .table-wrapper {
+      overflow-x: auto;
+      margin: 0 -8px;
+      padding: 0 8px;
+    }
+    table {
+      width: 100%;
+      border-collapse: separate;
+      border-spacing: 0;
+      font-size: 14px;
+    }
+    th {
+      text-align: left;
+      padding: 14px 12px;
+      font-weight: 600;
+      font-size: 13px;
+      color: var(--text-primary);
+      white-space: nowrap;
+      background: var(--bg-secondary);
+      border-bottom: 1px solid var(--border-light);
+    }
+    th span {
+      display: block;
+      font-weight: 400;
+      font-size: 11px;
+      color: var(--text-tertiary);
+      margin-top: 3px;
+    }
+    td {
+      padding: 10px 8px;
+      border-bottom: 1px solid var(--border-light);
+      vertical-align: middle;
+    }
+    tbody tr:last-child td {
+      border-bottom: none;
+    }
+    tbody tr:nth-child(odd) {
+      background: var(--bg);
+    }
+    tbody tr:nth-child(even) {
+      background: var(--bg-secondary);
+    }
+    tbody tr:hover {
+      background: var(--bg-tertiary);
+    }
+    table input[type="text"] {
+      padding: 10px 12px;
+      font-size: 14px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-light);
+    }
+    table input[type="text"]:focus {
+      border-color: var(--text-primary);
+      box-shadow: 0 0 0 1px var(--text-primary);
+    }
+
+    /* Toggle */
+    .row-toggle {
+      width: 20px;
+      height: 20px;
+      cursor: pointer;
+      accent-color: var(--text-primary);
+    }
+    tr.disabled {
+      opacity: 0.35;
+    }
+    tr.disabled input[type="text"] {
+      background: var(--bg-secondary);
+    }
+
+    /* Remove button */
+    .remove-row {
+      background: none;
+      border: none;
+      color: var(--text-tertiary);
+      font-size: 20px;
+      cursor: pointer;
+      padding: 6px 10px;
+      border-radius: var(--radius-sm);
+      transition: all 0.2s ease;
+    }
+    .remove-row:hover {
+      color: var(--red);
+      background: rgba(255, 59, 48, 0.1);
+    }
+
+    /* Stats */
+    .stats-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 16px 20px;
+      background: var(--bg-secondary);
+      border-radius: var(--radius-md);
+      margin-bottom: 20px;
+    }
+    .stats-info {
+      font-size: 15px;
+      color: var(--text-secondary);
+    }
+    .stats-info strong {
+      color: var(--text-primary);
+      font-weight: 600;
+    }
+    .stats-actions {
+      display: flex;
+      gap: 12px;
+    }
+
+    /* Send Queue */
+    .queue-table .action-cell {
+      padding-right: 16px;
+    }
+    .queue-table .action-wrapper {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      justify-content: flex-end;
+    }
+    .queue-table .next-indicator {
+      font-size: 20px;
+      font-weight: 600;
+      color: var(--accent);
+      opacity: 0;
+      transform: translateX(-8px);
+      transition: all 0.3s ease;
+    }
+    .queue-table .next-indicator.show {
+      opacity: 1;
+      transform: translateX(0);
+      animation: bounce-arrow 1s ease-in-out infinite;
+    }
+    @keyframes bounce-arrow {
+      0%, 100% { transform: translateX(0); }
+      50% { transform: translateX(5px); }
+    }
+    .queue-table .current-row {
+      background: #f0f7ff;
+    }
+    .queue-table .current-row td:first-child {
+      box-shadow: inset 3px 0 0 var(--accent);
+    }
+    .queue-table .sent-row {
+      opacity: 0.4;
+    }
+    .queue-table .sent-row td {
+      text-decoration: line-through;
+      text-decoration-color: var(--text-tertiary);
+    }
+    .queue-table .sent-row .action-wrapper {
+      text-decoration: none;
+    }
+    .btn-sent {
+      background: var(--bg-tertiary) !important;
+      color: var(--text-secondary) !important;
+      cursor: default !important;
+    }
+    .btn-sent:hover {
+      transform: none !important;
+    }
+    .msg-preview {
+      max-width: 300px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      color: var(--text-secondary);
+      font-size: 13px;
+    }
+    .phone-mono {
+      font-family: 'SF Mono', SFMono-Regular, ui-monospace, monospace;
+      font-size: 13px;
+      color: var(--text-secondary);
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(100px);
+      background: var(--text-primary);
+      color: white;
+      padding: 16px 28px;
+      border-radius: var(--radius-lg);
+      font-size: 15px;
+      font-weight: 500;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.2);
+      opacity: 0;
+      transition: all 0.3s ease;
+      z-index: 1000;
+    }
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* Modal */
+    .modal-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: rgba(0,0,0,0.5);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 1001;
+      padding: 20px;
+    }
+    .modal {
+      background: var(--bg);
+      border-radius: var(--radius-xl);
+      padding: 32px;
+      max-width: 480px;
+      width: 100%;
+      position: relative;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+    }
+    .modal h2 {
+      font-size: 22px;
+      font-weight: 700;
+      margin: 0 0 8px;
+    }
+    .modal > p {
+      color: var(--text-secondary);
+      margin: 0 0 24px;
+    }
+    .modal-close {
+      position: absolute;
+      top: 16px;
+      right: 16px;
+      background: var(--bg-secondary);
+      border: none;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      font-size: 20px;
+      color: var(--text-secondary);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .modal-close:hover {
+      background: var(--bg-tertiary);
+      color: var(--text-primary);
+    }
+    .setup-steps {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      counter-reset: steps;
+    }
+    .setup-steps li {
+      counter-increment: steps;
+      padding: 16px 0 16px 48px;
+      position: relative;
+      border-bottom: 1px solid var(--border-light);
+    }
+    .setup-steps li:last-child {
+      border-bottom: none;
+    }
+    .setup-steps li::before {
+      content: counter(steps);
+      position: absolute;
+      left: 0;
+      top: 16px;
+      width: 32px;
+      height: 32px;
+      background: var(--text-primary);
+      color: white;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 600;
+      font-size: 14px;
+    }
+    .setup-steps strong {
+      display: block;
+      margin-bottom: 4px;
+    }
+    .step-note {
+      font-size: 13px;
+      color: var(--text-secondary);
+    }
+    .step-note code {
+      background: var(--bg-tertiary);
+      padding: 2px 6px;
+      border-radius: 4px;
+      font-size: 12px;
+    }
+    .modal-footer {
+      margin-top: 24px;
+      display: flex;
+      justify-content: flex-end;
+    }
+
+    /* Empty State */
+    .empty-state {
+      text-align: center;
+      padding: 60px 20px;
+      color: var(--text-secondary);
+    }
+    .empty-state .empty-icon {
+      font-size: 48px;
+      margin-bottom: 16px;
+      opacity: 0.5;
+    }
+    .empty-state h3 {
+      font-size: 18px;
+      font-weight: 600;
+      color: var(--text-primary);
+      margin: 0 0 8px;
+    }
+    .empty-state p {
+      margin: 0;
+      font-size: 15px;
+    }
+
+    /* Partner upsell */
+    .partner-upsell {
+      margin-top: 48px;
+      padding-top: 32px;
+      border-top: 1px solid var(--border-light);
+      max-width: 360px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+    .upsell-title {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      margin: 0 0 6px;
+    }
+    .upsell-text {
+      font-size: 13px;
+      color: var(--text-tertiary);
+      margin: 0 0 16px;
+    }
+    .btn-outline {
+      background: transparent;
+      color: var(--text-secondary);
+      border: 1px solid var(--border);
+    }
+    .btn-outline:hover {
+      background: var(--bg-secondary);
+      color: var(--text-primary);
+      border-color: var(--text-secondary);
+    }
+
+    /* Progress indicator */
+    .progress-bar {
+      height: 4px;
+      background: var(--bg-tertiary);
+      border-radius: 2px;
+      overflow: hidden;
+      margin-bottom: 20px;
+    }
+    .progress-fill {
+      height: 100%;
+      background: var(--green);
+      border-radius: 2px;
+      transition: width 0.3s ease;
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      .header-content { padding: 16px 16px 0; }
+      .app-title { font-size: 22px; }
+      .main-content { padding: 24px 16px 60px; }
+      .template-row { flex-direction: column; }
+      .preview-container { width: 100%; }
+      .main-tab { padding: 10px 20px 12px; }
+      .main-tab .tab-icon { font-size: 20px; }
+      .main-tab .tab-label { font-size: 11px; }
+      .main-tab .tab-step { width: 16px; height: 16px; font-size: 10px; top: 6px; left: 8px; }
+      .tab-arrow { font-size: 14px; margin: 0 2px; }
+      .stats-bar { flex-direction: column; gap: 12px; align-items: stretch; }
+      .stats-actions { justify-content: center; }
+    }
+  </style>
+</head>
+<body>
+  <!-- Sticky Header -->
+  <header class="app-header">
+    <div class="header-content">
+      <div class="header-top">
+        <div>
+          <h1 class="app-title">SMSinBulk.com</h1>
+          <p class="app-subtitle">Send personalised texts to multiple people — without paying for bulk SMS</p>
+        </div>
+      </div>
+      <nav class="main-tabs">
+        <button class="main-tab active" data-panel="template">
+          <span class="tab-step">1</span>
+          <span class="tab-icon">✉️</span>
+          <span class="tab-label">Template</span>
+        </button>
+        <span class="tab-arrow">→</span>
+        <button class="main-tab" data-panel="recipients">
+          <span class="tab-step">2</span>
+          <span class="tab-icon">👥</span>
+          <span class="tab-label">Recipients</span>
+        </button>
+        <span class="tab-arrow">→</span>
+        <button class="main-tab" data-panel="send">
+          <span class="tab-step">3</span>
+          <span class="tab-icon">🚀</span>
+          <span class="tab-label">Bulk Send</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="main-content">
+    <!-- Template Panel -->
+    <div class="tab-panel active" id="templatePanel">
+      <div class="card">
+        <h2 class="card-title">Message Template</h2>
+        <p class="card-subtitle">Create your message with placeholders for personalisation</p>
+        <div class="template-row">
+          <div class="template-input">
+            <input type="text" id="template" placeholder="Hi {name}, this is {sender_name} from {sender_company}. Check out our offer: {link}" />
+            <div class="placeholder-section">
+              <span class="placeholder-label">Click to insert:</span>
+              <div class="placeholder-tags">
+                <button type="button" class="placeholder-tag" data-placeholder="{name}">{name}</button>
+                <button type="button" class="placeholder-tag" data-placeholder="{surname}">{surname}</button>
+                <button type="button" class="placeholder-tag" data-placeholder="{phone}">{phone}</button>
+                <button type="button" class="placeholder-tag" data-placeholder="{sender_name}">{sender_name}</button>
+                <button type="button" class="placeholder-tag" data-placeholder="{sender_company}">{sender_company}</button>
+                <button type="button" class="placeholder-tag" data-placeholder="{sender_phone}">{sender_phone}</button>
+                <button type="button" class="placeholder-tag" data-placeholder="{link}">{link}</button>
+              </div>
+            </div>
+            <div class="template-actions">
+              <button class="btn btn-secondary btn-small" id="saveTemplate">Save Template</button>
+              <button class="btn btn-secondary btn-small" id="loadTemplate">Load Saved</button>
+              <button class="btn btn-secondary btn-small" id="clearTemplate">Clear</button>
+            </div>
+          </div>
+          <div class="preview-container">
+            <div class="preview-label">Live Preview</div>
+            <div class="phone-frame">
+              <div class="message-bubble" id="previewBubble"></div>
+              <div class="sms-counter" id="smsCounter">
+                <span class="char-count" id="charCount">0 / 160</span>
+                <span class="sms-count" id="smsCount">1 SMS</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2 class="card-title">Variables</h2>
+        <p class="card-subtitle">Shared values used across all messages</p>
+        <div class="table-wrapper">
+          <table id="variablesTable">
+            <thead>
+              <tr>
+                <th>Sender Name<span>{sender_name}</span></th>
+                <th>Sender Company<span>{sender_company}</span></th>
+                <th>Sender Phone<span>{sender_phone}</span></th>
+                <th>Link<span>{link}</span></th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><input type="text" data-var="sender_name" placeholder="Jane" /></td>
+                <td><input type="text" data-var="sender_company" placeholder="Acme Co" /></td>
+                <td><input type="text" data-var="sender_phone" placeholder="0400999888" /></td>
+                <td><input type="text" data-var="link" placeholder="https://example.com" /></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- Recipients Panel -->
+    <div class="tab-panel" id="recipientsPanel">
+      <div class="card">
+        <div class="card-header-row">
+          <div>
+            <h2 class="card-title">Recipients</h2>
+            <p class="card-subtitle">Add your contacts — each will receive a personalised message</p>
+          </div>
+          <div class="card-header-actions">
+            <div class="search-bar-inline">
+              <span class="search-icon">🔍</span>
+              <input type="text" id="recipientSearch" placeholder="Search..." />
+              <span class="search-count" id="searchCount"></span>
+              <button class="search-clear" id="searchClear" style="display:none">×</button>
+            </div>
+            <label class="btn btn-secondary btn-small import-btn">
+              Import CSV
+              <input type="file" accept=".csv,.txt" id="importCsv" hidden />
+            </label>
+            <label class="btn btn-secondary btn-small import-btn">
+              Import JSON
+              <input type="file" accept=".json" id="importJson" hidden />
+            </label>
+          </div>
+        </div>
+        
+        <div class="sub-tabs">
+          <button class="sub-tab active" data-subtab="table">Table</button>
+          <button class="sub-tab" data-subtab="csv">CSV</button>
+          <button class="sub-tab" data-subtab="json">JSON</button>
+        </div>
+
+        <div class="sub-content active" id="tableContent">
+          <div class="table-wrapper">
+            <table id="recipientTable">
+              <thead>
+                <tr>
+                  <th style="width:36px"></th>
+                  <th>Phone *<span>{phone}</span></th>
+                  <th>Name<span>{name}</span></th>
+                  <th>Surname<span>{surname}</span></th>
+                  <th style="width:44px"></th>
+                </tr>
+              </thead>
+              <tbody id="recipientBody">
+                <tr>
+                  <td><input type="checkbox" class="row-toggle" checked /></td>
+                  <td><input type="text" data-col="phone" placeholder="0400123456" /></td>
+                  <td><input type="text" data-col="name" placeholder="John" /></td>
+                  <td><input type="text" data-col="surname" placeholder="Smith" /></td>
+                  <td><button class="remove-row" title="Remove row">×</button></td>
+                </tr>
+                <tr>
+                  <td><input type="checkbox" class="row-toggle" checked /></td>
+                  <td><input type="text" data-col="phone" placeholder="" /></td>
+                  <td><input type="text" data-col="name" placeholder="" /></td>
+                  <td><input type="text" data-col="surname" placeholder="" /></td>
+                  <td><button class="remove-row" title="Remove row">×</button></td>
+                </tr>
+                <tr>
+                  <td><input type="checkbox" class="row-toggle" checked /></td>
+                  <td><input type="text" data-col="phone" placeholder="" /></td>
+                  <td><input type="text" data-col="name" placeholder="" /></td>
+                  <td><input type="text" data-col="surname" placeholder="" /></td>
+                  <td><button class="remove-row" title="Remove row">×</button></td>
+                </tr>
+                <tr>
+                  <td><input type="checkbox" class="row-toggle" checked /></td>
+                  <td><input type="text" data-col="phone" placeholder="" /></td>
+                  <td><input type="text" data-col="name" placeholder="" /></td>
+                  <td><input type="text" data-col="surname" placeholder="" /></td>
+                  <td><button class="remove-row" title="Remove row">×</button></td>
+                </tr>
+                <tr>
+                  <td><input type="checkbox" class="row-toggle" checked /></td>
+                  <td><input type="text" data-col="phone" placeholder="" /></td>
+                  <td><input type="text" data-col="name" placeholder="" /></td>
+                  <td><input type="text" data-col="surname" placeholder="" /></td>
+                  <td><button class="remove-row" title="Remove row">×</button></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <button class="btn btn-secondary btn-small" id="addRow" style="margin-top: 16px;">+ Add Row</button>
+        </div>
+
+        <div class="sub-content" id="csvContent">
+          <textarea id="recipientsCsv" rows="10" placeholder="enabled|phone|name|surname
+true|0400123456|John|Smith
+false|0400654321|Sarah|Jones
+true|0400789123|Mike|Brown"></textarea>
+          <div class="hint">First line = headers. Use <code>|</code> or <code>,</code> as delimiter.</div>
+        </div>
+
+        <div class="sub-content" id="jsonContent">
+          <textarea id="recipientsJson" rows="12" placeholder='[
+  { "enabled": true, "phone": "0400123456", "name": "John", "surname": "Smith" },
+  { "enabled": false, "phone": "0400654321", "name": "Sarah", "surname": "Jones" },
+  { "enabled": true, "phone": "0400789123", "name": "Mike", "surname": "Brown" }
+]'></textarea>
+          <div class="hint">Paste a JSON array of recipient objects. Each must include a <code>phone</code> field.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bulk Send Panel -->
+    <div class="tab-panel" id="sendPanel">
+      <div id="emptyState" class="empty-state">
+        <div class="empty-icon">📱</div>
+        <h3>Ready to send?</h3>
+        <p>Add your template and recipients, then generate your send queue.</p>
+        <button class="btn btn-primary" style="margin-top: 20px;" onclick="generateQueue()">Generate Send Queue</button>
+        
+        <div class="partner-upsell">
+          <p class="upsell-title">Sending hundreds? Need a business number?</p>
+          <p class="upsell-text">Send via API using one of our partner SMS services — no tapping required.</p>
+          <a href="#" class="btn btn-outline btn-small" id="partnerLink">Explore Bulk SMS Services →</a>
+        </div>
+      </div>
+
+      <div id="queueContainer" style="display:none;">
+        <div class="progress-bar">
+          <div class="progress-fill" id="progressFill" style="width: 0%"></div>
+        </div>
+        
+        <div class="stats-bar">
+          <div class="stats-info">
+            <strong id="sentCount">0</strong> of <strong id="totalCount">0</strong> sent
+          </div>
+          <div class="stats-actions">
+            <button class="btn btn-secondary btn-small" id="exportShortcut">📱 Export for Shortcut</button>
+            <button class="btn btn-secondary btn-small" id="copyAllLinks">Copy All Links</button>
+            <button class="btn btn-secondary btn-small" onclick="resetQueue()">Reset Queue</button>
+          </div>
+        </div>
+
+        <div class="card" style="padding: 0; overflow: hidden;">
+          <div class="table-wrapper">
+            <table class="queue-table">
+              <thead>
+                <tr>
+                  <th style="width:50px">#</th>
+                  <th>Name</th>
+                  <th>Phone</th>
+                  <th>Message</th>
+                  <th style="width:140px; text-align:right; padding-right:20px;">Action</th>
+                </tr>
+              </thead>
+              <tbody id="queueBody">
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script>
+  (function() {
+    const $ = id => document.getElementById(id);
+
+    // ─────────────────────────────────────────────────────────────
+    // Main Tab Navigation
+    // ─────────────────────────────────────────────────────────────
+    document.querySelectorAll('.main-tab').forEach(tab => {
+      tab.addEventListener('click', () => {
+        document.querySelectorAll('.main-tab').forEach(t => t.classList.remove('active'));
+        document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+        tab.classList.add('active');
+        $(tab.dataset.panel + 'Panel').classList.add('active');
+      });
+    });
+
+    // Sub-tab Navigation (Recipients)
+    document.querySelectorAll('.sub-tab').forEach(tab => {
+      tab.addEventListener('click', () => {
+        // Sync data before switching
+        const currentData = getCurrentRecipientData();
+        
+        document.querySelectorAll('.sub-tab').forEach(t => t.classList.remove('active'));
+        document.querySelectorAll('.sub-content').forEach(c => c.classList.remove('active'));
+        tab.classList.add('active');
+        $(tab.dataset.subtab + 'Content').classList.add('active');
+
+        // Populate new view
+        populateRecipientView(tab.dataset.subtab, currentData);
+      });
+    });
+
+    // ─────────────────────────────────────────────────────────────
+    // Platform Detection
+    // ─────────────────────────────────────────────────────────────
+    function detectPlatform() {
+      const ua = navigator.userAgent || '';
+      if (/iPhone|iPad|iPod/i.test(ua)) return 'ios';
+      if (/Android/i.test(ua)) return 'android';
+      if (/Macintosh/i.test(ua)) return 'mac';
+      return 'other';
+    }
+
+    function getSmsFormat(platform) {
+      switch (platform) {
+        case 'ios':
+        case 'mac':
+          return '&body=';
+        case 'android':
+        default:
+          return '?body=';
+      }
+    }
+
+    const platform = detectPlatform();
+    const smsFormat = getSmsFormat(platform);
+
+    // ─────────────────────────────────────────────────────────────
+    // Phone Validation
+    // ─────────────────────────────────────────────────────────────
+    function normalizeNumber(raw) {
+      if (!raw) return '';
+      return raw.trim().replace(/[^\d+]/g, '');
+    }
+
+    function validatePhone(num) {
+      const digits = num.replace(/\D/g, '');
+      const warnings = [];
+      if (digits.length < 8) warnings.push('Too short');
+      if (digits.length > 15) warnings.push('Too long');
+      if (!/^[0+]/.test(num)) warnings.push('Should start with 0 or +');
+      return { valid: warnings.length === 0, warnings };
+    }
+
+    // ─────────────────────────────────────────────────────────────
+    // Variables
+    // ─────────────────────────────────────────────────────────────
+    function getVariables() {
+      const vars = {};
+      document.querySelectorAll('#variablesTable input[data-var]').forEach(input => {
+        vars[input.dataset.var] = input.value.trim();
+      });
+      return vars;
+    }
+
+    // ─────────────────────────────────────────────────────────────
+    // Template Processing
+    // ─────────────────────────────────────────────────────────────
+    function processTemplate(template, data) {
+      return template.replace(/\{(\w+)\}/g, (match, key) => {
+        const lowerKey = key.toLowerCase();
+        return data[lowerKey] !== undefined ? data[lowerKey] : match;
+      });
+    }
+
+    // ─────────────────────────────────────────────────────────────
+    // Recipients Data
+    // ─────────────────────────────────────────────────────────────
+    const TABLE_COLUMNS = ['phone', 'name', 'surname'];
+
+    function getCurrentRecipientData() {
+      const activeTab = document.querySelector('.sub-tab.active').dataset.subtab;
+      if (activeTab === 'table') return getTableData();
+      if (activeTab === 'csv') return parseCsvData($('recipientsCsv').value);
+      if (activeTab === 'json') return parseJsonData($('recipientsJson').value);
+      return [];
+    }
+
+    function getTableData() {
+      const rows = document.querySelectorAll('#recipientBody tr');
+      const recipients = [];
+      rows.forEach(row => {
+        const toggle = row.querySelector('.row-toggle');
+        const recipient = { _enabled: toggle ? toggle.checked : true };
+        let hasData = false;
+        row.querySelectorAll('input[data-col]').forEach(input => {
+          recipient[input.dataset.col] = input.value.trim();
+          if (input.value.trim()) hasData = true;
+        });
+        if (hasData) recipients.push(recipient);
+      });
+      return recipients;
+    }
+
+    function parseCsvData(text) {
+      const lines = text.split(/\r?\n/).map(l => l.trim()).filter(Boolean);
+      if (lines.length < 2) return [];
+      const delimiter = lines[0].includes('|') ? '|' : ',';
+      const headers = lines[0].split(delimiter).map(h => h.trim().toLowerCase());
+      const recipients = [];
+      for (let i = 1; i < lines.length; i++) {
+        const parts = lines[i].split(delimiter).map(p => p.trim());
+        const recipient = {};
+        headers.forEach((h, idx) => { recipient[h] = parts[idx] || ''; });
+        recipient._enabled = !('enabled' in recipient) || recipient.enabled.toLowerCase() !== 'false';
+        if (recipient.enabled) delete recipient.enabled;
+        recipients.push(recipient);
+      }
+      return recipients;
+    }
+
+    function parseJsonData(text) {
+      try {
+        const data = JSON.parse(text);
+        if (!Array.isArray(data)) return [];
+        return data.map(item => {
+          const r = {};
+          Object.keys(item).forEach(k => { r[k.toLowerCase()] = item[k]; });
+          r._enabled = !('enabled' in r) || r.enabled !== false;
+          if ('enabled' in r) delete r.enabled;
+          return r;
+        });
+      } catch { return []; }
+    }
+
+    function populateRecipientView(view, data) {
+      if (view === 'table') populateTable(data);
+      if (view === 'csv') populateCsv(data);
+      if (view === 'json') populateJson(data);
+    }
+
+    function populateTable(recipients) {
+      const tbody = $('recipientBody');
+      tbody.innerHTML = '';
+      if (recipients.length === 0) {
+        tbody.appendChild(createTableRow());
+      } else {
+        recipients.forEach(r => {
+          const tr = createTableRow();
+          const toggle = tr.querySelector('.row-toggle');
+          if (toggle) {
+            toggle.checked = r._enabled !== false;
+            if (!toggle.checked) tr.classList.add('disabled');
+          }
+          TABLE_COLUMNS.forEach(col => {
+            const input = tr.querySelector(`input[data-col="${col}"]`);
+            if (input && r[col]) input.value = r[col];
+          });
+          tbody.appendChild(tr);
+        });
+      }
+      bindTableEvents();
+    }
+
+    function populateCsv(recipients) {
+      if (recipients.length === 0) { $('recipientsCsv').value = ''; return; }
+      const headers = ['enabled', ...TABLE_COLUMNS];
+      const lines = [headers.join('|')];
+      recipients.forEach(r => {
+        lines.push([r._enabled !== false ? 'true' : 'false', ...TABLE_COLUMNS.map(h => r[h] || '')].join('|'));
+      });
+      $('recipientsCsv').value = lines.join('\n');
+    }
+
+    function populateJson(recipients) {
+      if (recipients.length === 0) { $('recipientsJson').value = ''; return; }
+      const clean = recipients.map(r => {
+        const obj = { enabled: r._enabled !== false };
+        TABLE_COLUMNS.forEach(col => { if (r[col]) obj[col] = r[col]; });
+        return obj;
+      });
+      $('recipientsJson').value = JSON.stringify(clean, null, 2);
+    }
+
+    function createTableRow() {
+      const tr = document.createElement('tr');
+      tr.innerHTML = `
+        <td><input type="checkbox" class="row-toggle" checked /></td>
+        ${TABLE_COLUMNS.map(col => `<td><input type="text" data-col="${col}" placeholder="${col === 'phone' ? '0400123456' : col.charAt(0).toUpperCase() + col.slice(1)}" /></td>`).join('')}
+        <td><button class="remove-row" title="Remove row">×</button></td>
+      `;
+      return tr;
+    }
+
+    function bindTableEvents() {
+      document.querySelectorAll('.remove-row').forEach(btn => {
+        btn.onclick = () => {
+          const tbody = $('recipientBody');
+          if (tbody.rows.length > 1) btn.closest('tr').remove();
+        };
+      });
+      document.querySelectorAll('.row-toggle').forEach(toggle => {
+        toggle.onchange = () => toggle.closest('tr').classList.toggle('disabled', !toggle.checked);
+      });
+    }
+
+    $('addRow').addEventListener('click', () => {
+      $('recipientBody').appendChild(createTableRow());
+      bindTableEvents();
+    });
+
+    bindTableEvents();
+
+    // ─────────────────────────────────────────────────────────────
+    // File Import
+    // ─────────────────────────────────────────────────────────────
+    $('importCsv').addEventListener('change', (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      
+      const reader = new FileReader();
+      reader.onload = (event) => {
+        const text = event.target.result;
+        const data = parseCsvData(text);
+        if (data.length > 0) {
+          populateTable(data);
+          // Switch to table view
+          document.querySelectorAll('.sub-tab').forEach(t => t.classList.remove('active'));
+          document.querySelectorAll('.sub-content').forEach(c => c.classList.remove('active'));
+          document.querySelector('.sub-tab[data-subtab="table"]').classList.add('active');
+          $('tableContent').classList.add('active');
+          showToast(`Imported ${data.length} recipients`);
+        } else {
+          showToast('No valid data found in file');
+        }
+      };
+      reader.readAsText(file);
+      e.target.value = ''; // Reset for re-import
+    });
+
+    $('importJson').addEventListener('change', (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      
+      const reader = new FileReader();
+      reader.onload = (event) => {
+        const text = event.target.result;
+        const data = parseJsonData(text);
+        if (data.length > 0) {
+          populateTable(data);
+          // Switch to table view
+          document.querySelectorAll('.sub-tab').forEach(t => t.classList.remove('active'));
+          document.querySelectorAll('.sub-content').forEach(c => c.classList.remove('active'));
+          document.querySelector('.sub-tab[data-subtab="table"]').classList.add('active');
+          $('tableContent').classList.add('active');
+          showToast(`Imported ${data.length} recipients`);
+        } else {
+          showToast('No valid data found in file');
+        }
+      };
+      reader.readAsText(file);
+      e.target.value = ''; // Reset for re-import
+    });
+
+    // ─────────────────────────────────────────────────────────────
+    // Search Recipients
+    // ─────────────────────────────────────────────────────────────
+    let searchTimeout;
+    
+    $('recipientSearch').addEventListener('input', (e) => {
+      clearTimeout(searchTimeout);
+      searchTimeout = setTimeout(() => filterRecipients(e.target.value), 150);
+      
+      // Show/hide clear button
+      $('searchClear').style.display = e.target.value ? 'flex' : 'none';
+    });
+
+    $('searchClear').addEventListener('click', () => {
+      $('recipientSearch').value = '';
+      $('searchClear').style.display = 'none';
+      filterRecipients('');
+      $('recipientSearch').focus();
+    });
+
+    function filterRecipients(query) {
+      const rows = document.querySelectorAll('#recipientBody tr');
+      const searchTerm = query.toLowerCase().trim();
+      let visibleCount = 0;
+      let totalCount = rows.length;
+
+      rows.forEach(row => {
+        if (!searchTerm) {
+          row.classList.remove('search-hidden');
+          // Remove highlights
+          row.querySelectorAll('.highlight-match').forEach(el => {
+            el.outerHTML = el.textContent;
+          });
+          visibleCount++;
+          return;
+        }
+
+        const phone = row.querySelector('input[data-col="phone"]')?.value || '';
+        const name = row.querySelector('input[data-col="name"]')?.value || '';
+        const surname = row.querySelector('input[data-col="surname"]')?.value || '';
+        const searchText = `${phone} ${name} ${surname}`.toLowerCase();
+
+        if (searchText.includes(searchTerm)) {
+          row.classList.remove('search-hidden');
+          visibleCount++;
+        } else {
+          row.classList.add('search-hidden');
+        }
+      });
+
+      // Update count
+      if (searchTerm) {
+        $('searchCount').textContent = `${visibleCount} of ${totalCount}`;
+      } else {
+        $('searchCount').textContent = '';
+      }
+    }
+
+    // ─────────────────────────────────────────────────────────────
+    // Live Preview & SMS Counter
+    // ─────────────────────────────────────────────────────────────
+    
+    // Check if message contains non-GSM characters (requires Unicode encoding)
+    function isUnicode(text) {
+      // GSM 7-bit basic character set (simplified check)
+      const gsmRegex = /^[@£$¥èéùìòÇ\nØø\rÅåΔ_ΦΓΛΩΠΨΣΘΞÆæßÉ !"#¤%&'()*+,\-.\/0-9:;<=>?¡A-ZÄÖÑܧ¿a-zäöñüà\r\n]*$/;
+      return !gsmRegex.test(text);
+    }
+
+    // Calculate SMS segments
+    function calculateSmsSegments(text) {
+      if (!text || text.length === 0) {
+        return { chars: 0, limit: 160, segments: 1, isUnicode: false };
+      }
+
+      const unicode = isUnicode(text);
+      const length = text.length;
+
+      if (unicode) {
+        // Unicode: 70 chars single, 67 chars per segment when concatenated
+        if (length <= 70) {
+          return { chars: length, limit: 70, segments: 1, isUnicode: true };
+        } else {
+          const segments = Math.ceil(length / 67);
+          return { chars: length, limit: 67, segments, isUnicode: true };
+        }
+      } else {
+        // GSM-7: 160 chars single, 153 chars per segment when concatenated
+        if (length <= 160) {
+          return { chars: length, limit: 160, segments: 1, isUnicode: false };
+        } else {
+          const segments = Math.ceil(length / 153);
+          return { chars: length, limit: 153, segments, isUnicode: false };
+        }
+      }
+    }
+
+    function updatePreview() {
+      const template = $('template').value;
+      const vars = getVariables();
+      const sampleData = {
+        phone: '0400123456', name: 'John', surname: 'Smith',
+        sender_name: vars.sender_name || 'Jane',
+        sender_company: vars.sender_company || 'Acme Co',
+        sender_phone: vars.sender_phone || '0400999888',
+        link: vars.link || 'example.com/offer'
+      };
+      const message = processTemplate(template, sampleData) || '';
+      $('previewBubble').textContent = message;
+
+      // Update SMS counter
+      const smsInfo = calculateSmsSegments(message);
+      const charCountEl = $('charCount');
+      const smsCountEl = $('smsCount');
+
+      charCountEl.textContent = `${smsInfo.chars} / ${smsInfo.limit}`;
+      charCountEl.classList.remove('warning', 'unicode');
+      
+      if (smsInfo.isUnicode) {
+        charCountEl.classList.add('unicode');
+        charCountEl.title = 'Unicode characters detected (emoji/special chars) — reduced character limit';
+      } else if (smsInfo.segments > 1) {
+        charCountEl.classList.add('warning');
+        charCountEl.title = 'Message exceeds single SMS limit';
+      } else {
+        charCountEl.title = '';
+      }
+
+      smsCountEl.textContent = smsInfo.segments === 1 ? '1 SMS' : `${smsInfo.segments} SMS`;
+      smsCountEl.classList.toggle('multiple', smsInfo.segments > 1);
+    }
+
+    $('template').addEventListener('input', updatePreview);
+    document.querySelectorAll('#variablesTable input[data-var]').forEach(input => {
+      input.addEventListener('input', updatePreview);
+    });
+    updatePreview();
+
+    // Placeholder tag click to insert
+    document.querySelectorAll('.placeholder-tag').forEach(tag => {
+      tag.addEventListener('click', () => {
+        const placeholder = tag.dataset.placeholder;
+        const input = $('template');
+        const start = input.selectionStart;
+        const end = input.selectionEnd;
+        const text = input.value;
+        
+        // Insert at cursor position
+        input.value = text.substring(0, start) + placeholder + text.substring(end);
+        
+        // Move cursor after inserted placeholder
+        const newPos = start + placeholder.length;
+        input.setSelectionRange(newPos, newPos);
+        input.focus();
+        
+        // Visual feedback
+        tag.classList.add('inserted');
+        setTimeout(() => tag.classList.remove('inserted'), 300);
+        
+        // Update preview
+        updatePreview();
+      });
+    });
+
+    // ─────────────────────────────────────────────────────────────
+    // localStorage Templates
+    // ─────────────────────────────────────────────────────────────
+    const STORAGE_KEY = 'bulksms_template';
+    const VARS_KEY = 'bulksms_vars';
+
+    $('saveTemplate').addEventListener('click', () => {
+      localStorage.setItem(STORAGE_KEY, $('template').value);
+      localStorage.setItem(VARS_KEY, JSON.stringify(getVariables()));
+      showToast('Template saved!');
+    });
+
+    $('loadTemplate').addEventListener('click', () => {
+      const saved = localStorage.getItem(STORAGE_KEY);
+      const vars = localStorage.getItem(VARS_KEY);
+      if (saved) $('template').value = saved;
+      if (vars) {
+        const v = JSON.parse(vars);
+        Object.keys(v).forEach(k => {
+          const input = document.querySelector(`input[data-var="${k}"]`);
+          if (input) input.value = v[k];
+        });
+      }
+      updatePreview();
+      showToast('Template loaded!');
+    });
+
+    $('clearTemplate').addEventListener('click', () => {
+      localStorage.removeItem(STORAGE_KEY);
+      localStorage.removeItem(VARS_KEY);
+      showToast('Saved template cleared');
+    });
+
+    // Auto-load
+    const savedTemplate = localStorage.getItem(STORAGE_KEY);
+    if (savedTemplate) $('template').value = savedTemplate;
+    const savedVars = localStorage.getItem(VARS_KEY);
+    if (savedVars) {
+      const v = JSON.parse(savedVars);
+      Object.keys(v).forEach(k => {
+        const input = document.querySelector(`input[data-var="${k}"]`);
+        if (input) input.value = v[k];
+      });
+    }
+    updatePreview();
+
+    // ─────────────────────────────────────────────────────────────
+    // Send Queue
+    // ─────────────────────────────────────────────────────────────
+    let sendQueue = [];
+    let pendingSendIndex = null;
+
+    window.generateQueue = function() {
+      const template = $('template').value;
+      const recipients = getCurrentRecipientData().filter(r => r._enabled !== false);
+      const vars = getVariables();
+
+      if (!recipients.length) {
+        showToast('No recipients found');
+        return;
+      }
+
+      sendQueue = recipients.map((r, i) => {
+        const merged = { ...vars, ...r };
+        merged._phone = normalizeNumber(merged.phone);
+        merged._validation = validatePhone(merged._phone);
+        const message = processTemplate(template, merged);
+        const link = `sms:${merged._phone}${smsFormat}${encodeURIComponent(message)}`;
+        return { index: i, recipient: merged, message, link, sent: false };
+      });
+
+      renderQueue();
+      $('emptyState').style.display = 'none';
+      $('queueContainer').style.display = 'block';
+    };
+
+    window.resetQueue = function() {
+      sendQueue = [];
+      pendingSendIndex = null;
+      $('emptyState').style.display = 'block';
+      $('queueContainer').style.display = 'none';
+    };
+
+    function renderQueue() {
+      const tbody = $('queueBody');
+      tbody.innerHTML = '';
+      $('totalCount').textContent = sendQueue.length;
+      updateQueueStats();
+
+      sendQueue.forEach((item, i) => {
+        const tr = document.createElement('tr');
+        tr.id = `queue-row-${i}`;
+        const name = item.recipient.name || 'Recipient';
+        const surname = item.recipient.surname ? ' ' + item.recipient.surname : '';
+
+        tr.innerHTML = `
+          <td>${i + 1}</td>
+          <td>${name}${surname}</td>
+          <td class="phone-mono">${item.recipient._phone}</td>
+          <td class="msg-preview" title="${item.message}">${item.message}</td>
+          <td class="action-cell">
+            <div class="action-wrapper">
+              <span class="next-indicator" id="indicator-${i}">→</span>
+              <a class="btn btn-green btn-small" id="send-btn-${i}" href="${item.link}" onclick="markPending(${i})">Send</a>
+            </div>
+          </td>
+        `;
+        tbody.appendChild(tr);
+      });
+
+      highlightNext();
+    }
+
+    function updateQueueStats() {
+      const sent = sendQueue.filter(q => q.sent).length;
+      const total = sendQueue.length;
+      $('sentCount').textContent = sent;
+      $('progressFill').style.width = total > 0 ? (sent / total * 100) + '%' : '0%';
+    }
+
+    function highlightNext() {
+      sendQueue.forEach((_, i) => {
+        const row = $(`queue-row-${i}`);
+        const indicator = $(`indicator-${i}`);
+        if (row) row.classList.remove('current-row');
+        if (indicator) indicator.classList.remove('show');
+      });
+
+      const nextIndex = sendQueue.findIndex(q => !q.sent);
+      if (nextIndex !== -1) {
+        const row = $(`queue-row-${nextIndex}`);
+        const indicator = $(`indicator-${nextIndex}`);
+        if (row) {
+          row.classList.add('current-row');
+          row.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+        if (indicator) indicator.classList.add('show');
+      }
+    }
+
+    window.markPending = function(index) {
+      pendingSendIndex = index;
+    };
+
+    function markSent(index) {
+      if (index === null) return;
+      sendQueue[index].sent = true;
+
+      const row = $(`queue-row-${index}`);
+      const btn = $(`send-btn-${index}`);
+      if (row) row.classList.add('sent-row');
+      if (btn) {
+        btn.textContent = 'Sent ✓';
+        btn.classList.remove('btn-green');
+        btn.classList.add('btn-sent');
+        btn.removeAttribute('href');
+        btn.onclick = null;
+      }
+
+      updateQueueStats();
+      highlightNext();
+
+      const next = sendQueue.find(q => !q.sent);
+      if (next) {
+        navigator.clipboard.writeText(next.message).catch(() => {});
+        showToast('Next message copied to clipboard');
+      } else {
+        showToast('🎉 All messages sent!');
+      }
+    }
+
+    document.addEventListener('visibilitychange', () => {
+      if (document.visibilityState === 'visible' && pendingSendIndex !== null) {
+        setTimeout(() => {
+          markSent(pendingSendIndex);
+          pendingSendIndex = null;
+        }, 300);
+      }
+    });
+
+    $('copyAllLinks').addEventListener('click', async () => {
+      const links = sendQueue.filter(q => !q.sent).map(q => q.link);
+      try {
+        await navigator.clipboard.writeText(links.join('\n'));
+        showToast(`Copied ${links.length} links!`);
+      } catch {
+        showToast('Copy failed');
+      }
+    });
+
+    // Export for iOS Shortcut
+    $('exportShortcut').addEventListener('click', () => {
+      const unsent = sendQueue.filter(q => !q.sent);
+      if (unsent.length === 0) {
+        showToast('No messages to export');
+        return;
+      }
+
+      // Create export data for Shortcut
+      const exportData = unsent.map(q => ({
+        name: q.recipient.name || 'Recipient',
+        surname: q.recipient.surname || '',
+        phone: q.recipient._phone,
+        message: q.message,
+        link: q.link
+      }));
+
+      // Download as JSON file
+      const blob = new Blob([JSON.stringify(exportData, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'sms-queue.json';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+
+      showToast(`Exported ${unsent.length} messages`);
+      
+      // Show instructions modal
+      showShortcutInstructions();
+    });
+
+    function showShortcutInstructions() {
+      const modal = document.createElement('div');
+      modal.className = 'modal-overlay';
+      modal.innerHTML = `
+        <div class="modal">
+          <button class="modal-close" onclick="this.closest('.modal-overlay').remove()">×</button>
+          <h2>📱 iOS Shortcut Setup</h2>
+          <p>Follow these steps to send messages faster:</p>
+          <ol class="setup-steps">
+            <li>
+              <strong>Install the Shortcut</strong><br>
+              <a href="https://www.icloud.com/shortcuts/bulksms" target="_blank" class="btn btn-primary btn-small" style="margin-top:8px;">Get "Bulk SMS Sender" Shortcut</a>
+              <p class="step-note">Or search "Bulk SMS Sender" in the Shortcuts app</p>
+            </li>
+            <li>
+              <strong>Open the downloaded file</strong><br>
+              <span class="step-note">Find <code>sms-queue.json</code> in your Downloads/Files app</span>
+            </li>
+            <li>
+              <strong>Share → Run Shortcut</strong><br>
+              <span class="step-note">Tap Share, then select "Bulk SMS Sender"</span>
+            </li>
+            <li>
+              <strong>Send each message</strong><br>
+              <span class="step-note">The Shortcut will open each message — just tap Send ↑</span>
+            </li>
+          </ol>
+          <div class="modal-footer">
+            <button class="btn btn-secondary" onclick="this.closest('.modal-overlay').remove()">Got it</button>
+          </div>
+        </div>
+      `;
+      document.body.appendChild(modal);
+    }
+
+    // ─────────────────────────────────────────────────────────────
+    // Toast
+    // ─────────────────────────────────────────────────────────────
+    function showToast(message) {
+      let toast = $('toast');
+      if (!toast) {
+        toast = document.createElement('div');
+        toast.id = 'toast';
+        toast.className = 'toast';
+        document.body.appendChild(toast);
+      }
+      toast.textContent = message;
+      toast.classList.add('show');
+      setTimeout(() => toast.classList.remove('show'), 2500);
+    }
+
+  })();
+  </script>
+</body>
+</html>
